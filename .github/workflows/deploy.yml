@@ -34,7 +34,9 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        # 用 install 而非 ci：ci 对 lockfile 中跨平台 optional 依赖（如 lightningcss 的各平台 native 包）
+        # 会报 EBADPLATFORM；install 能正确按当前平台(Linux)安装所需依赖
+        run: npm install
 
       - name: Generate PWA icons
         run: npm run icons
