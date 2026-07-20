@@ -1,0 +1,9 @@
+node_modules/
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+.DS_Store
+*.log
+npm-debug.log*
+
+# Claude Code 本地会话/配置，勿上传
+.claude/

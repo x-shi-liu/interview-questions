@@ -1,0 +1,18 @@
+{
+  "name": "interview-questions-app",
+  "version": "1.0.0",
+  "description": "面试题背诵 PWA - 基于 VitePress",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs",
+    "icons": "node scripts/generate-icons.mjs"
+  },
+  "devDependencies": {
+    "@vite-pwa/vitepress": "^1.1.0",
+    "sharp": "^0.35.3",
+    "vitepress": "^1.6.4"
+  }
+}

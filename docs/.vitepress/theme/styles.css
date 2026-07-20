@@ -1,0 +1,51 @@
+/**
+ * 全局样式：字号缩放 + 阅读体验优化
+ * 字号通过 --fs-scale 变量统一缩放正文、标题、代码块（FontSizeControl 组件控制）
+ */
+:root {
+  --fs-scale: 1;
+}
+
+/* 正文与标题随字号档位等比缩放 */
+.vp-doc {
+  font-size: calc(16px * var(--fs-scale));
+  line-height: 1.75;
+}
+.vp-doc h1 { font-size: calc(1.9rem * var(--fs-scale)); }
+.vp-doc h2 {
+  font-size: calc(1.5rem * var(--fs-scale));
+  line-height: 1.3;
+  margin-top: 2.2rem;
+  padding-bottom: 0.3rem;
+}
+.vp-doc h3 { font-size: calc(1.25rem * var(--fs-scale)); margin-top: 1.6rem; }
+.vp-doc h4 { font-size: calc(1.05rem * var(--fs-scale)); }
+.vp-doc p,
+.vp-doc li { line-height: 1.8; }
+
+/* 代码块字号同步缩放 */
+.vp-doc div[class*='language-'] {
+  font-size: calc(13.6px * var(--fs-scale));
+}
+.vp-doc div[class*='language-'] code { line-height: 1.6; }
+
+/* 锚点跳转时，避免标题被顶部固定导航栏遮挡 */
+.vp-doc h2,
+.vp-doc h3,
+.vp-doc h4 {
+  scroll-margin-top: 90px;
+}
+
+/* 让「踩坑点」「参考答案」等加粗段落在视觉上更突出一点 */
+.vp-doc p > strong:only-child {
+  display: inline-block;
+  color: var(--vp-c-brand-1);
+}
+
+/* 移动端：内容左右留白收窄一点，单手阅读更舒适 */
+@media (max-width: 768px) {
+  .vp-doc {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+}
