@@ -1,24 +1,28 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { useRegisterSW } from 'virtual:pwa-register/vue'
+import { onMounted, ref } from 'vue'
 
 const offlineReady = ref(false)
 const needRefresh = ref(false)
+const updateServiceWorker = ref<((reloadPage?: boolean) => Promise<void>) | null>(null)
 
-const { updateServiceWorker } = useRegisterSW({
-  onOfflineReady() {
-    offlineReady.value = true
-  },
-  onNeedRefresh() {
-    needRefresh.value = true
-  }
+onMounted(async () => {
+  // 客户端动态加载，避免 SSR 构建时执行 virtual:pwa-register/vue（其顶层访问 navigator）
+  const { useRegisterSW } = await import('virtual:pwa-register/vue')
+  updateServiceWorker.value = useRegisterSW({
+    onOfflineReady() {
+      offlineReady.value = true
+    },
+    onNeedRefresh() {
+      needRefresh.value = true
+    }
+  }).updateServiceWorker
 })
 
 const close = () => {
   offlineReady.value = false
   needRefresh.value = false
 }
-const update = () => updateServiceWorker(true)
+const update = () => updateServiceWorker.value?.(true)
 </script>
 
 <template>
